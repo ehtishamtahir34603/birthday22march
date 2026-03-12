@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday Wish</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+font-family:'Poppins',sans-serif;
+color:white;
+overflow:hidden;
+
+background:linear-gradient(270deg,#ff758c,#ff7eb3,#ffc371,#ff758c);
+background-size:800% 800%;
+animation:bgMove 15s ease infinite;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+h1{
+font-family:'Great Vibes',cursive;
+font-size:70px;
+margin-bottom:5px;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{text-shadow:0 0 10px white}
+to{text-shadow:0 0 25px #fff}
+}
+
+.name{
+font-size:38px;
+font-family:'Playfair Display',serif;
+margin-bottom:15px;
+letter-spacing:2px;
+font-weight:500;
+animation:fadeName 3s infinite alternate;
+}
+
+@keyframes fadeName{
+from{opacity:0.7; transform:scale(1)}
+to{opacity:1; transform:scale(1.1)}
+}
+
+.date{
+font-size:22px;
+margin-bottom:20px;
+letter-spacing:2px;
+}
+
+.calendar{
+background:white;
+color:#333;
+border-radius:15px;
+padding:20px;
+width:260px;
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+margin-bottom:25px;
+}
+
+.calendar h2{
+margin-top:0;
+font-weight:500;
+}
+
+.days{
+display:grid;
+grid-template-columns:repeat(7,1fr);
+gap:5px;
+text-align:center;
+}
+
+.highlight{
+background:#ff4e50;
+color:white;
+font-weight:bold;
+border-radius:50%;
+padding:6px;
+}
+
+button{
+padding:14px 28px;
+font-size:18px;
+border:none;
+border-radius:25px;
+background:white;
+color:#ff4e50;
+cursor:pointer;
+transition:0.3s;
+font-family:'Poppins';
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+.message{
+margin-top:20px;
+font-size:24px;
+display:none;
+font-family:'Poppins',sans-serif;
+}
+
+.balloon{
+position:absolute;
+bottom:-120px;
+width:40px;
+height:50px;
+border-radius:50%;
+animation:float 8s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0)}
+100%{transform:translateY(-120vh)}
+}
+
+.confetti{
+position:absolute;
+width:10px;
+height:10px;
+top:-10px;
+animation:fall 5s linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-10vh) rotate(0)}
+100%{transform:translateY(110vh) rotate(720deg)}
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Happy Birthday</h1>
+
+<div class="name">Arooj Fatima</div>
+
+<div class="date">Special Day • 22 March</div>
+
+<div class="calendar">
+
+<h2>March</h2>
+
+<div class="days">
+
+<div>Su</div><div>Mo</div><div>Tu</div><div>We</div><div>Th</div><div>Fr</div><div>Sa</div>
+
+<div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div>
+
+<div>8</div><div>9</div><div>10</div><div>11</div><div>12</div><div>13</div><div>14</div>
+
+<div>15</div><div>16</div><div>17</div><div>18</div><div>19</div><div>20</div><div>21</div>
+
+<div class="highlight">22</div><div>23</div><div>24</div><div>25</div><div>26</div><div>27</div><div>28</div>
+
+<div>29</div><div>30</div><div>31</div>
+
+</div>
+</div>
+
+<button onclick="startParty()">Click for Birthday Surprise 🎉</button>
+
+<div class="message" id="msg">
+Wishing You A Beautiful Birthday Filled With Happiness & Love 💖
+</div>
+
+<script>
+
+function startParty(){
+
+document.getElementById("msg").style.display="block";
+
+for(let i=0;i<100;i++){
+
+let conf=document.createElement("div");
+
+conf.className="confetti";
+
+conf.style.left=Math.random()*100+"vw";
+
+conf.style.background="hsl("+Math.random()*360+",100%,50%)";
+
+conf.style.animationDuration=(Math.random()*3+2)+"s";
+
+document.body.appendChild(conf);
+
+}
+
+}
+
+for(let i=0;i<15;i++){
+
+let bal=document.createElement("div");
+
+bal.className="balloon";
+
+bal.style.left=Math.random()*100+"vw";
+
+bal.style.background="hsl("+Math.random()*360+",100%,60%)";
+
+bal.style.animationDuration=(Math.random()*5+5)+"s";
+
+document.body.appendChild(bal);
+
+}
+
+</script>
+
+</body>
+</html>
